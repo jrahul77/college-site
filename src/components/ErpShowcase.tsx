@@ -20,25 +20,34 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
   const filteredCourses = level === "ALL" ? courses : courses.filter((c) => String(c.level) === level);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
+      {/* Statutory Accreditations Ledger */}
       {accreditations.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {accreditations.map((acc) => (
-            <div key={acc.id} className="rounded-xl bg-white border border-amber-200 p-4 flex items-center justify-between gap-4 shadow-xs">
+            <div
+              key={acc.id}
+              className="rounded-[2px] bg-[#FFFFFF] border border-[#D8D0C1] border-t-2 border-t-[#A67C37] p-5 flex items-center justify-between gap-4"
+            >
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-0.5 rounded-full">
-                  {acc.framework} · {acc.cycle_year}
-                </span>
-                <div className="font-bold text-slate-900 mt-1.5">{acc.title}</div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A67C37]">
+                  {acc.framework} &middot; {acc.cycle_year}
+                </div>
+                <div className="font-serif font-bold text-[#1F1C18] text-lg mt-1">
+                  {acc.title}
+                </div>
               </div>
-              <div className="text-right font-extrabold text-amber-700 text-base">{acc.score_or_value}</div>
+              <div className="text-right font-serif font-bold text-[#6B1420] text-lg sm:text-xl shrink-0">
+                {acc.score_or_value}
+              </div>
             </div>
           ))}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap rounded-xl bg-stone-200/70 p-1">
+      {/* Classical Tabbed Index Bar & Level Filter */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D8D0C1]">
+        <div className="flex flex-wrap items-center -mb-px">
           {[
             { id: "courses", label: "Degree Programs", icon: GraduationCap },
             { id: "scholarships", label: "Scholarships", icon: Award },
@@ -46,15 +55,19 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
             { id: "events", label: "Campus Events", icon: Calendar },
           ].map((t) => {
             const Icon = t.icon;
+            const active = tab === t.id;
             return (
               <button
                 key={t.id}
+                type="button"
                 onClick={() => setTab(t.id as any)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
-                  tab === t.id ? "bg-white text-red-950 shadow-xs" : "text-stone-700 hover:text-stone-950"
+                className={`inline-flex items-center gap-2 px-4 sm:px-5 py-3.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] border-b-2 transition ${
+                  active
+                    ? "border-[#6B1420] text-[#6B1420] bg-[#FFFFFF]"
+                    : "border-transparent text-[#5A534A] hover:text-[#1F1C18] hover:border-[#D8D0C1]"
                 }`}
               >
-                <Icon className="w-4 h-4 text-amber-700" />
+                <Icon className={`w-4 h-4 ${active ? "text-[#A67C37]" : "text-[#5A534A]/70"}`} />
                 {t.label}
               </button>
             );
@@ -62,13 +75,19 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
         </div>
 
         {tab === "courses" && (
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 pb-3 lg:pb-2.5">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5A534A] mr-1">
+              Level:
+            </span>
             {levels.map((lv) => (
               <button
                 key={lv}
+                type="button"
                 onClick={() => setLevel(lv)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-                  level === lv ? "bg-[#7F1D1D] text-white border-[#7F1D1D]" : "bg-white text-slate-700 border-slate-200"
+                className={`px-3 py-1 rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.12em] border transition ${
+                  level === lv
+                    ? "bg-[#6B1420] text-[#F8F5EE] border-[#6B1420]"
+                    : "bg-[#FFFFFF] text-[#5A534A] border-[#D8D0C1] hover:border-[#6B1420] hover:text-[#1F1C18]"
                 }`}
               >
                 {lv}
@@ -78,88 +97,164 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
         )}
       </div>
 
+      {/* Tab 1: Degree Programs */}
       {tab === "courses" && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredCourses.map((c) => (
-            <div key={c.id} className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div
+              key={c.id}
+              className="bg-[#FFFFFF] rounded-[2px] border border-[#D8D0C1] hover:border-[#A67C37] transition p-6 sm:p-7 flex flex-col justify-between gap-5"
+            >
               <div>
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-red-50 text-red-900">{c.code}</span>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                    {c.level} · {c.duration_years} Years ({c.total_credits} Credits)
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D8D0C1]/70">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-[11px] font-bold tracking-wider px-2.5 py-0.5 rounded-[2px] bg-[#6B1420] text-[#F8F5EE]">
+                      {c.code}
+                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-[2px] bg-[#EFEAE0] text-[#1F1C18] border border-[#D8D0C1]">
+                      {c.level} &middot; {c.duration_years} Years ({c.total_credits} Credits)
+                    </span>
+                  </div>
                   {c.nep_2020_enabled && (
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A67C37] border border-[#A67C37]/50 px-2 py-0.5 rounded-[2px]">
                       NEP 2020
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">{c.name}</h3>
+
+                <h3 className="font-serif text-xl font-bold text-[#1F1C18] mt-4 leading-snug">
+                  {c.name}
+                </h3>
+
                 {deptMap[c.department_id] && (
-                  <p className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
-                    <Building2 className="w-3.5 h-3.5" /> {deptMap[c.department_id]}
+                  <p className="text-xs text-[#5A534A] mt-1.5 flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 text-[#A67C37] shrink-0" />
+                    <span>{deptMap[c.department_id]}</span>
                   </p>
                 )}
-                <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-stone-100 text-xs">
-                  <div><span className="text-slate-400 block">Intake</span><strong>{c.intake_capacity} Seats</strong></div>
-                  <div><span className="text-slate-400 block">Semesters</span><strong>{c.total_semesters}</strong></div>
-                  <div><span className="text-slate-400 block">Cutoff</span><strong>{c.cutoff_percentage}%</strong></div>
+
+                <div className="grid grid-cols-3 divide-x divide-[#D8D0C1] mt-5 py-3 border-y border-[#D8D0C1]/70 bg-[#F8F5EE]/70 text-xs">
+                  <div className="px-3 first:pl-3">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#5A534A] block">
+                      Intake
+                    </span>
+                    <strong className="font-serif text-sm text-[#1F1C18]">
+                      {c.intake_capacity} Seats
+                    </strong>
+                  </div>
+                  <div className="px-3">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#5A534A] block">
+                      Semesters
+                    </span>
+                    <strong className="font-serif text-sm text-[#1F1C18]">
+                      {c.total_semesters}
+                    </strong>
+                  </div>
+                  <div className="px-3">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#5A534A] block">
+                      Cutoff
+                    </span>
+                    <strong className="font-serif text-sm text-[#6B1420]">
+                      {c.cutoff_percentage}%
+                    </strong>
+                  </div>
                 </div>
               </div>
+
               <Link
                 href={`/contact?type=ug_admission&subject=${encodeURIComponent(`Admission Enquiry: ${c.name}`)}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7F1D1D] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#6B1420] hover:text-[#520F18] group"
               >
-                Enquire for {c.code} Admissions <ArrowRight className="w-3.5 h-3.5" />
+                <span className="border-b border-[#6B1420]/40 group-hover:border-[#6B1420] pb-0.5 transition">
+                  Enquire for {c.code} Admissions
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           ))}
         </div>
       )}
 
+      {/* Tab 2: Scholarships */}
       {tab === "scholarships" && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {scholarships.map((s) => (
-            <div key={s.id} className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs">
-              <span className="text-xs font-bold uppercase text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">{s.scheme_type}</span>
-              <h3 className="font-bold text-slate-900 text-base mt-3">{s.name}</h3>
-              <div className="text-2xl font-extrabold text-[#7F1D1D] mt-2">
-                ₹{Number(s.amount || 0).toLocaleString("en-IN")}
-              </div>
-              <p className="text-xs text-slate-600 mt-2">{s.eligibility_criteria}</p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {tab === "placements" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {placements.map((p) => (
-            <div key={p.id} className="bg-white rounded-2xl border border-stone-200 p-6 flex items-center justify-between gap-4">
+            <div
+              key={s.id}
+              className="bg-[#FFFFFF] rounded-[2px] border border-[#D8D0C1] border-t-2 border-t-[#A67C37] p-6 flex flex-col justify-between gap-4"
+            >
               <div>
-                <div className="text-xs font-semibold text-emerald-700 uppercase">{p.drive_type} · {p.location}</div>
-                <h3 className="font-bold text-slate-900 text-lg mt-1">{p.job_title}</h3>
-                <p className="text-xs text-slate-500 mt-1">Min CGPA: {p.eligibility_cgpa} · Drive Date: {p.drive_date}</p>
-              </div>
-              <div className="text-right shrink-0">
-                <div className="text-2xl font-extrabold text-[#7F1D1D]">₹{p.package_lpa} LPA</div>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A67C37]">
+                  {s.scheme_type} Endowment
+                </span>
+                <h3 className="font-serif font-bold text-[#1F1C18] text-lg mt-2 leading-snug">
+                  {s.name}
+                </h3>
+                <div className="font-serif text-3xl font-bold text-[#6B1420] mt-3 pb-3 border-b border-[#D8D0C1]/70">
+                  &#8377;{Number(s.amount || 0).toLocaleString("en-IN")}
+                </div>
+                <p className="text-sm text-[#5A534A] mt-3 leading-relaxed">
+                  {s.eligibility_criteria}
+                </p>
               </div>
             </div>
           ))}
         </div>
       )}
 
-      {tab === "events" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {events.map((ev) => (
-            <div key={ev.id} className="bg-white rounded-2xl border border-stone-200 p-6">
-              <div className="flex items-center justify-between text-xs font-semibold mb-2">
-                <span className="text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">{ev.category}</span>
-                <span className="text-slate-500">{ev.event_date}</span>
+      {/* Tab 3: Placement Drives */}
+      {tab === "placements" && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {placements.map((p) => (
+            <div
+              key={p.id}
+              className="bg-[#FFFFFF] rounded-[2px] border border-[#D8D0C1] border-l-4 border-l-[#6B1420] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div>
+                <div className="text-[11px] font-semibold text-[#A67C37] uppercase tracking-[0.14em]">
+                  {p.drive_type} &middot; {p.location}
+                </div>
+                <h3 className="font-serif font-bold text-[#1F1C18] text-xl mt-1">
+                  {p.job_title}
+                </h3>
+                <p className="text-xs text-[#5A534A] mt-2">
+                  Min CGPA: <strong className="text-[#1F1C18]">{p.eligibility_cgpa}</strong>{" "}
+                  &middot; Drive Date:{" "}
+                  <strong className="text-[#1F1C18]">{p.drive_date}</strong>
+                </p>
               </div>
-              <h3 className="font-bold text-slate-900 text-lg">{ev.title}</h3>
-              <p className="text-xs text-slate-500 mt-1">Venue: {ev.venue}</p>
-              <p className="text-sm text-slate-600 mt-2">{ev.description}</p>
+              <div className="sm:text-right shrink-0 sm:pl-5 sm:border-l sm:border-[#D8D0C1]">
+                <div className="text-[10px] uppercase tracking-[0.14em] text-[#5A534A]">
+                  Annual Package
+                </div>
+                <div className="font-serif text-2xl font-bold text-[#6B1420] mt-0.5">
+                  &#8377;{p.package_lpa} LPA
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Tab 4: Campus Events */}
+      {tab === "events" && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {events.map((ev) => (
+            <div
+              key={ev.id}
+              className="bg-[#FFFFFF] rounded-[2px] border border-[#D8D0C1] p-6 space-y-3"
+            >
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] pb-3 border-b border-[#D8D0C1]/70">
+                <span className="text-[#6B1420]">{ev.category}</span>
+                <span className="font-mono text-[#5A534A]">{ev.event_date}</span>
+              </div>
+              <h3 className="font-serif font-bold text-[#1F1C18] text-xl leading-snug">
+                {ev.title}
+              </h3>
+              <p className="text-xs uppercase tracking-[0.1em] text-[#A67C37] font-semibold">
+                Venue: {ev.venue}
+              </p>
+              <p className="text-sm text-[#5A534A] leading-relaxed">{ev.description}</p>
             </div>
           ))}
         </div>

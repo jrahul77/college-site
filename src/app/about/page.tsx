@@ -1,65 +1,89 @@
 import Link from "next/link";
 import { Target, Eye, HeartHandshake, Users, ArrowRight } from "lucide-react";
 import { fetchPageData } from "@/lib/api";
-import { APP_CONFIG } from "@/lib/defaults";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 
+const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
+
 export default async function AboutPage() {
   const { cms, connected, apiBaseUrl } = await fetchPageData("about");
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#F8F5EE] text-[#1F1C18]">
       <Navbar cms={cms} connected={connected} apiBaseUrl={apiBaseUrl} />
 
       <main className="flex-1">
-        <section className={`bg-gradient-to-br ${APP_CONFIG.theme.heroBg} text-white py-20`}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-            <span className={`inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border mb-4 ${APP_CONFIG.theme.badgeDark}`}>
-              About {cms.site_name}
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
-              {cms.about_title}
-            </h1>
-            <p className="text-lg text-white/80 mt-4 leading-relaxed max-w-3xl">
-              {cms.about_subtitle}
-            </p>
+        {/* Editorial Prospectus Header */}
+        <section className="bg-[#F8F5EE] border-b border-[#D8D0C1] py-16 lg:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-4xl">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-[2px] w-8 bg-[#A67C37]" aria-hidden="true" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A67C37]">
+                  About {cms.site_name}
+                </span>
+              </div>
+              <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#1F1C18] leading-tight">
+                {cms.about_title}
+              </h1>
+              <p className="text-base sm:text-lg text-[#5A534A] mt-5 leading-relaxed max-w-3xl border-l-2 border-[#A67C37] pl-5">
+                {cms.about_subtitle}
+              </p>
+            </div>
           </div>
         </section>
 
-        <section className="py-16 bg-white">
+        {/* Story, Ledger Stats, Mission & Vision */}
+        <section className="py-16 lg:py-20 bg-[#FFFFFF] border-b border-[#D8D0C1]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-7 space-y-5">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Our Story</h2>
-              <p className="text-slate-600 leading-relaxed text-base whitespace-pre-line">
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A67C37] mb-2">
+                  Institutional Heritage
+                </div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F1C18]">
+                  Our Story
+                </h2>
+              </div>
+              <p className="text-[#5A534A] leading-relaxed text-base whitespace-pre-line">
                 {cms.about_story}
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-[#D8D0C1] pt-0 mt-6">
                 {(cms.stats_json || []).map((s, idx) => (
-                  <div key={idx} className="rounded-xl border border-slate-200 p-4 bg-slate-50">
-                    <div className="text-2xl font-extrabold text-slate-900">
-                      {s.value}{s.suffix || ""}
+                  <div
+                    key={idx}
+                    className="border-r border-b border-[#D8D0C1] p-4 bg-[#F8F5EE]/70"
+                  >
+                    <div className="font-serif text-2xl font-bold text-[#6B1420]">
+                      {s.value}
+                      <span className="text-[#A67C37]">{s.suffix || ""}</span>
                     </div>
-                    <div className="text-xs text-slate-500 mt-1">{s.label}</div>
+                    <div className="text-[11px] uppercase tracking-[0.1em] text-[#5A534A] mt-1">
+                      {s.label}
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-5">
-              <div className="rounded-2xl border border-slate-200 p-6 bg-slate-50/70">
-                <div className="flex items-center gap-2 font-bold text-slate-900 mb-2">
-                  <Target className={`w-5 h-5 ${APP_CONFIG.theme.accentText}`} /> Our Mission
+            <div className="lg:col-span-5 space-y-6">
+              <div className="rounded-[2px] border border-[#D8D0C1] border-t-2 border-t-[#A67C37] p-6 sm:p-7 bg-[#F8F5EE]">
+                <div className="flex items-center gap-2.5 font-serif font-bold text-[#1F1C18] text-lg mb-2.5">
+                  <Target className="w-5 h-5 text-[#6B1420]" />
+                  <span>Our Mission</span>
                 </div>
-                <p className="text-sm text-slate-600 leading-relaxed">{cms.mission}</p>
+                <p className="text-sm text-[#5A534A] leading-relaxed">{cms.mission}</p>
               </div>
-              <div className="rounded-2xl border border-slate-200 p-6 bg-slate-50/70">
-                <div className="flex items-center gap-2 font-bold text-slate-900 mb-2">
-                  <Eye className={`w-5 h-5 ${APP_CONFIG.theme.accentText}`} /> Our Vision
+              <div className="rounded-[2px] border border-[#D8D0C1] border-t-2 border-t-[#6B1420] p-6 sm:p-7 bg-[#F8F5EE]">
+                <div className="flex items-center gap-2.5 font-serif font-bold text-[#1F1C18] text-lg mb-2.5">
+                  <Eye className="w-5 h-5 text-[#A67C37]" />
+                  <span>Our Vision</span>
                 </div>
-                <p className="text-sm text-slate-600 leading-relaxed">{cms.vision}</p>
+                <p className="text-sm text-[#5A534A] leading-relaxed">{cms.vision}</p>
               </div>
             </div>
           </div>
@@ -67,19 +91,25 @@ export default async function AboutPage() {
 
         {/* Core Values */}
         {(cms.values_json || []).length > 0 && (
-          <section className={`py-16 border-y border-slate-200 ${APP_CONFIG.theme.surfaceTint}`}>
+          <section className="py-16 lg:py-20 bg-[#EFEAE0] border-b border-[#D8D0C1]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A67C37] mb-2">
                 <HeartHandshake className="w-4 h-4" /> Guiding Principles
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F1C18] mb-10">
                 Core Values We Live By
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#D8D0C1]">
                 {cms.values_json.map((v, i) => (
-                  <div key={i} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-                    <h3 className="font-bold text-slate-900 text-lg">{v.title}</h3>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">{v.description}</p>
+                  <div
+                    key={i}
+                    className="bg-[#FFFFFF] border-r border-b border-[#D8D0C1] p-7 sm:p-8"
+                  >
+                    <div className="font-serif italic text-2xl font-bold text-[#6B1420] mb-3">
+                      {ROMAN_NUMERALS[i] || i + 1}
+                    </div>
+                    <h3 className="font-serif font-bold text-[#1F1C18] text-xl">{v.title}</h3>
+                    <p className="text-sm text-[#5A534A] mt-2.5 leading-relaxed">{v.description}</p>
                   </div>
                 ))}
               </div>
@@ -89,36 +119,47 @@ export default async function AboutPage() {
 
         {/* Leadership Team */}
         {(cms.team_json || []).length > 0 && (
-          <section className="py-16 bg-white">
+          <section className="py-16 lg:py-20 bg-[#F8F5EE]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                <Users className="w-4 h-4" /> Leadership
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A67C37] mb-2">
+                <Users className="w-4 h-4" /> Academic Senate &amp; Administration
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F1C18] mb-10">
                 Meet Our Leadership Team
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {cms.team_json.map((member, idx) => (
-                  <div key={idx} className="rounded-2xl border border-slate-200 p-6 bg-white shadow-xs">
-                    <div
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-base mb-4"
-                      style={{ backgroundColor: cms.primary_color || APP_CONFIG.theme.primaryHex }}
-                    >
-                      {member.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
+                  <div
+                    key={idx}
+                    className="rounded-[2px] border border-[#D8D0C1] border-t-2 border-t-[#A67C37] p-7 bg-[#FFFFFF]"
+                  >
+                    <div className="w-12 h-12 rounded-[2px] bg-[#6B1420] p-[3px] mb-5">
+                      <div className="w-full h-full border border-[#A67C37]/70 flex items-center justify-center font-serif text-[#F8F5EE] font-bold text-sm tracking-widest">
+                        {member.name
+                          .split(" ")
+                          .map((w) => w[0])
+                          .join("")
+                          .slice(0, 2)
+                          .toUpperCase()}
+                      </div>
                     </div>
-                    <h3 className="font-bold text-slate-900 text-lg">{member.name}</h3>
-                    <div className={`text-xs font-semibold mt-0.5 ${APP_CONFIG.theme.accentText}`}>
+                    <h3 className="font-serif font-bold text-[#1F1C18] text-xl">
+                      {member.name}
+                    </h3>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A67C37] mt-1">
                       {member.role}
                     </div>
-                    <p className="text-sm text-slate-600 mt-3 leading-relaxed">{member.bio}</p>
+                    <p className="text-sm text-[#5A534A] mt-3.5 leading-relaxed pt-3.5 border-t border-[#D8D0C1]/70">
+                      {member.bio}
+                    </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-12 text-center">
+              <div className="mt-14 text-center">
                 <Link
                   href="/contact"
-                  className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold shadow-sm transition ${APP_CONFIG.theme.accentBg}`}
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-[2px] bg-[#6B1420] hover:bg-[#520F18] text-[#F8F5EE] text-xs font-semibold uppercase tracking-[0.14em] transition"
                 >
                   Connect With Our Team <ArrowRight className="w-4 h-4" />
                 </Link>

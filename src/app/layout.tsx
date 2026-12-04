@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const fontSans = Plus_Jakarta_Sans({
+const fontSerif = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+
+const fontSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
   title: "thrumble.college — NEP 2020 Compliant Higher-Education & Campus ERP",
-  description: "Discover NEP 2020 multidisciplinary degree programs, academic departments, merit scholarships, campus placement drives, and research excellence \u2014 served live from thrumble.college ERP.",
+  description:
+    "Discover NEP 2020 multidisciplinary degree programs, academic departments, merit scholarships, campus placement drives, and research excellence — served live from thrumble.college ERP.",
 };
 
 export default function RootLayout({
@@ -18,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${fontSans.className} bg-white text-slate-900 antialiased`}>
+    <html lang="en" className={`${fontSerif.variable} ${fontSans.variable}`}>
+      <body className="font-sans bg-[#F8F5EE] text-[#1F1C18] antialiased selection:bg-[#6B1420] selection:text-[#F8F5EE]">
         {children}
       </body>
     </html>
