@@ -16,9 +16,9 @@ const fontSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "thrumble.college — NEP 2020 Compliant Higher-Education & Campus ERP",
+  title: "thrumble.college — US Research University & Higher-Education Campus ERP",
   description:
-    "Discover NEP 2020 multidisciplinary degree programs, academic departments, merit scholarships, campus placement drives, and research excellence — served live from thrumble.college ERP.",
+    "Discover NECHE & ABET accredited undergraduate and graduate degree programs, academic schools, merit scholarships, campus recruiting, and research excellence — served live from thrumble.college ERP.",
 };
 
 export default function RootLayout({

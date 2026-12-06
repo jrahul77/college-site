@@ -117,7 +117,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                   </div>
                   {c.nep_2020_enabled && (
                     <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A67C37] border border-[#A67C37]/50 px-2 py-0.5 rounded-[2px]">
-                      NEP 2020
+                      NECHE / ABET
                     </span>
                   )}
                 </div>
@@ -152,21 +152,23 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                   </div>
                   <div className="px-3">
                     <span className="text-[10px] uppercase tracking-[0.14em] text-[#5A534A] block">
-                      Cutoff
+                      Avg GPA
                     </span>
                     <strong className="font-serif text-sm text-[#6B1420]">
-                      {c.cutoff_percentage}%
+                      {Number(c.cutoff_percentage) <= 5
+                        ? Number(c.cutoff_percentage).toFixed(2)
+                        : `${c.cutoff_percentage}%`}
                     </strong>
                   </div>
                 </div>
               </div>
 
               <Link
-                href={`/contact?type=ug_admission&subject=${encodeURIComponent(`Admission Enquiry: ${c.name}`)}`}
+                href={`/contact?type=ug_admission&subject=${encodeURIComponent(`Admissions Inquiry: ${c.name}`)}`}
                 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#6B1420] hover:text-[#520F18] group"
               >
                 <span className="border-b border-[#6B1420]/40 group-hover:border-[#6B1420] pb-0.5 transition">
-                  Enquire for {c.code} Admissions
+                  Inquire for {c.code} Admissions
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -191,7 +193,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                   {s.name}
                 </h3>
                 <div className="font-serif text-3xl font-bold text-[#6B1420] mt-3 pb-3 border-b border-[#D8D0C1]/70">
-                  &#8377;{Number(s.amount || 0).toLocaleString("en-IN")}
+                  ${Number(s.amount || 0).toLocaleString("en-US")}
                 </div>
                 <p className="text-sm text-[#5A534A] mt-3 leading-relaxed">
                   {s.eligibility_criteria}
@@ -218,17 +220,19 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                   {p.job_title}
                 </h3>
                 <p className="text-xs text-[#5A534A] mt-2">
-                  Min CGPA: <strong className="text-[#1F1C18]">{p.eligibility_cgpa}</strong>{" "}
-                  &middot; Drive Date:{" "}
+                  Min GPA: <strong className="text-[#1F1C18]">{p.eligibility_cgpa}</strong>{" "}
+                  &middot; Recruiting Date:{" "}
                   <strong className="text-[#1F1C18]">{p.drive_date}</strong>
                 </p>
               </div>
               <div className="sm:text-right shrink-0 sm:pl-5 sm:border-l sm:border-[#D8D0C1]">
                 <div className="text-[10px] uppercase tracking-[0.14em] text-[#5A534A]">
-                  Annual Package
+                  Starting Salary
                 </div>
                 <div className="font-serif text-2xl font-bold text-[#6B1420] mt-0.5">
-                  &#8377;{p.package_lpa} LPA
+                  {Number(p.package_lpa) >= 1000
+                    ? `$${Number(p.package_lpa).toLocaleString("en-US")}`
+                    : `$${p.package_lpa}K`}
                 </div>
               </div>
             </div>

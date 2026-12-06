@@ -168,7 +168,7 @@ export function ContactForm() {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98765 43210"
+            placeholder="+1 (617) 555-0164"
             className={inputClass}
           />
         </div>
@@ -178,7 +178,7 @@ export function ContactForm() {
             type="text"
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
-            placeholder="Company, family, or institute name"
+            placeholder="High school, university, or employer name"
             className={inputClass}
           />
         </div>
