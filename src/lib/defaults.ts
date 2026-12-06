@@ -1,8 +1,15 @@
 import type { CmsContent } from "./types";
 
+export const BRAND_LOGO_TEXT =
+  process.env.NEXT_PUBLIC_LOGO_TEXT?.trim() || "ThemeStacker College";
+
+export const FOOTER_CREDITS =
+  process.env.NEXT_PUBLIC_FOOTER_CREDITS?.trim() || "Copyright ThemeStacker";
+
 export const APP_CONFIG = {
   slug: "college",
-  brand: "thrumble.college",
+  brand: BRAND_LOGO_TEXT,
+  footerCredits: FOOTER_CREDITS,
   defaultApiUrl: "http://127.0.0.1:8003",
   frontendPort: 3003,
   navShowcaseLabel: "Academics & Campus",
@@ -75,14 +82,14 @@ export const APP_CONFIG = {
 } as const;
 
 export const DEFAULT_CMS: CmsContent = {
-  "site_name": "thrumble.college",
+  "site_name": BRAND_LOGO_TEXT,
   "tagline": "US Research University & Higher-Education Campus ERP",
-  "logo_text": "thrumble.college",
+  "logo_text": BRAND_LOGO_TEXT,
   "announcement_bar": "Fall 2026 Undergraduate & Graduate Applications Open \u2022 NECHE & ABET Accredited \u2022 $98,500 Avg Starting Salary",
   "announcement_active": true,
   "hero_badge": "NECHE & ABET Accredited University \u2022 Live Higher-Ed ERP",
   "hero_title": "Shaping Future Scholars, Engineers & Leaders Across Campuses",
-  "hero_subtitle": "Discover interdisciplinary B.S., B.A., M.S., and MBA degree programs, academic schools, merit scholarships, on-campus recruiting, and research excellence \u2014 served live from thrumble.college ERP.",
+  "hero_subtitle": `Discover interdisciplinary B.S., B.A., M.S., and MBA degree programs, academic schools, merit scholarships, on-campus recruiting, and research excellence \u2014 served live from ${BRAND_LOGO_TEXT} ERP.`,
   "hero_cta_text": "Request Admissions Info",
   "hero_cta_link": "/contact",
   "hero_secondary_cta_text": "Explore Academic Programs",
@@ -151,7 +158,7 @@ export const DEFAULT_CMS: CmsContent = {
     }
   ],
   "showcase_title": "Live Academic Programs, Schools & Campus Opportunities",
-  "showcase_subtitle": "Connected in real time to our thrumble.college Laravel ERP \u2014 browse accredited degrees, academic schools, USD scholarships, recruiting drives, and campus events.",
+  "showcase_subtitle": `Connected in real time to our ${BRAND_LOGO_TEXT} Laravel ERP \u2014 browse accredited degrees, academic schools, USD scholarships, recruiting drives, and campus events.`,
   "testimonials_json": [
     {
       "name": "Ethan Foster",
@@ -178,7 +185,7 @@ export const DEFAULT_CMS: CmsContent = {
   "faq_json": [
     {
       "question": "Are the degree programs and enrollment capacities synced with university records?",
-      "answer": "Yes. All academic schools, accredited B.S./B.A./M.S./MBA programs, USD scholarships, campus events, and recruiting drives load directly from thrumble.college ERP."
+      "answer": `Yes. All academic schools, accredited B.S./B.A./M.S./MBA programs, USD scholarships, campus events, and recruiting drives load directly from ${BRAND_LOGO_TEXT} ERP.`
     },
     {
       "question": "How can prospective students submit an admissions inquiry?",
@@ -190,16 +197,16 @@ export const DEFAULT_CMS: CmsContent = {
     },
     {
       "question": "Are diplomas and official transcripts digitally verifiable?",
-      "answer": "All official transcripts and diplomas issued through thrumble.college feature tamper-proof QR verification codes."
+      "answer": `All official transcripts and diplomas issued through ${BRAND_LOGO_TEXT} feature tamper-proof QR verification codes.`
     }
   ],
   "cta_banner_title": "Begin Your Higher-Education Journey With Us",
   "cta_banner_subtitle": "Connect with our Office of Admissions for program requirements, Cambridge campus tours, and financial aid guidance.",
   "cta_banner_button_text": "Contact Admissions Office",
   "cta_banner_button_link": "/contact",
-  "about_title": "About thrumble.college",
+  "about_title": `About ${BRAND_LOGO_TEXT}`,
   "about_subtitle": "A premier US private research university committed to interdisciplinary scholarship, discovery, and holistic student growth.",
-  "about_story": "Established with a mission to unite liberal arts inquiry with STEM and business leadership, thrumble.college operates vibrant interdisciplinary schools accredited by NECHE and ABET. Supported by our comprehensive institutional ERP, we deliver seamless admissions, undergraduate research fellowships, vibrant campus traditions, $98,500 average starting salaries, and transparent governance for students, faculty, families, and alumni.",
+  "about_story": `Established with a mission to unite liberal arts inquiry with STEM and business leadership, ${BRAND_LOGO_TEXT} operates vibrant interdisciplinary schools accredited by NECHE and ABET. Supported by our comprehensive institutional ERP, we deliver seamless admissions, undergraduate research fellowships, vibrant campus traditions, $98,500 average starting salaries, and transparent governance for students, faculty, families, and alumni.`,
   "mission": "To nurture critical thinkers, ethical leaders, and innovators through accessible, research-driven American higher education.",
   "vision": "To stand among the nation's most respected private research universities recognized for academic rigor, inclusivity, and global alumni impact.",
   "values_json": [
@@ -238,9 +245,9 @@ export const DEFAULT_CMS: CmsContent = {
   "contact_address": "1200 Memorial Drive, Harvard Square, Cambridge, MA 02138",
   "business_hours": "Mon \u2013 Fri: 8:30 AM \u2013 5:00 PM EST",
   "map_embed_url": "",
-  "privacy_policy_content": "## 1. Information We Collect\nthrumble.college collects personal and academic information submitted via admissions inquiries, contact forms, scholarship applications, and campus event registrations, including applicant name, contact details, parent/guardian details, and academic transcripts.\n\n## 2. Institutional Use of Data\nCollected information is used strictly for admissions advising, eligibility verification, FAFSA and merit scholarship assessment, federal IPEDS reporting, and official campus communication.\n\n## 3. FERPA & Student Data Governance\nAcademic records, attendance logs, tuition ledgers, and advising records are safeguarded within our role-based ERP in full compliance with the Family Educational Rights and Privacy Act (FERPA).\n\n## 4. Third-Party Disclosures\nStudent data is never sold. Disclosures occur only to regional accreditors, federal financial aid agencies, or verified campus recruiting employers with student consent.\n\n## 5. Privacy Inquiries\nFor corrections or FERPA privacy inquiries, write to the Office of the Registrar at admissions@thrumble-college.edu.",
+  "privacy_policy_content": `## 1. Information We Collect\n${BRAND_LOGO_TEXT} collects personal and academic information submitted via admissions inquiries, contact forms, scholarship applications, and campus event registrations, including applicant name, contact details, parent/guardian details, and academic transcripts.\n\n## 2. Institutional Use of Data\nCollected information is used strictly for admissions advising, eligibility verification, FAFSA and merit scholarship assessment, federal IPEDS reporting, and official campus communication.\n\n## 3. FERPA & Student Data Governance\nAcademic records, attendance logs, tuition ledgers, and advising records are safeguarded within our role-based ERP in full compliance with the Family Educational Rights and Privacy Act (FERPA).\n\n## 4. Third-Party Disclosures\nStudent data is never sold. Disclosures occur only to regional accreditors, federal financial aid agencies, or verified campus recruiting employers with student consent.\n\n## 5. Privacy Inquiries\nFor corrections or FERPA privacy inquiries, write to the Office of the Registrar at admissions@thrumble-college.edu.`,
   "terms_of_service_content": "## 1. Admissions & Program Information\nDegree curricula, credit requirements, enrollment capacities, and academic profiles published on this portal are fetched from our institutional ERP and remain subject to University Senate and NECHE/ABET accreditation standards.\n\n## 2. Scholarship Eligibility\nMerit and need-based USD scholarship awards listed online are subject to official transcript verification, satisfactory academic progress (SAP), and annual renewal policies.\n\n## 3. Campus Portal Usage\nUsers accessing public inquiry forms agree to submit accurate information and refrain from automated abuse or unauthorized scraping.\n\n## 4. Academic Policies\nFormal enrollment is governed by the University Catalog, Academic Integrity Code, and Student Handbook.\n\n## 5. Jurisdiction\nAll disputes are subject to the exclusive jurisdiction of state and federal courts in Middlesex County, Massachusetts, under US law.",
-  "footer_description": "NECHE & ABET accredited US Research University powered by thrumble.college Campus ERP.",
+  "footer_description": `NECHE & ABET accredited US Research University powered by ${BRAND_LOGO_TEXT} Campus ERP.`,
   "social_links_json": {
     "linkedin": "https://linkedin.com/company/college-erp",
     "twitter": "https://x.com/college_erp",

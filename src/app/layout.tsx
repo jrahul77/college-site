@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+import { BRAND_LOGO_TEXT } from "@/lib/defaults";
 
 const fontSerif = Playfair_Display({
   subsets: ["latin"],
@@ -16,9 +17,9 @@ const fontSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "thrumble.college — US Research University & Higher-Education Campus ERP",
+  title: `${BRAND_LOGO_TEXT} — US Research University & Higher-Education Campus ERP`,
   description:
-    "Discover NECHE & ABET accredited undergraduate and graduate degree programs, academic schools, merit scholarships, campus recruiting, and research excellence — served live from thrumble.college ERP.",
+    `Discover NECHE & ABET accredited undergraduate and graduate degree programs, academic schools, merit scholarships, campus recruiting, and research excellence — served live from ${BRAND_LOGO_TEXT} ERP.`,
 };
 
 export default function RootLayout({
