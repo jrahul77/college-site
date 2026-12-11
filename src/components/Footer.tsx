@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Clock, ExternalLink } from "lucide-react";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { APP_CONFIG, FOOTER_CREDITS } from "@/lib/defaults";
 import type { CmsContent } from "@/lib/types";
 
-export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: string }) {
+export function Footer({ cms }: { cms: CmsContent; apiBaseUrl?: string }) {
   const monogram = (cms.logo_text || cms.site_name).slice(0, 2).toUpperCase();
 
   return (
@@ -25,14 +25,6 @@ export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: strin
             {cms.footer_description || cms.tagline}
           </p>
           <div className="pt-1">
-            <a
-              href={`${apiBaseUrl}/website-cms`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#E3C78A] hover:text-white transition border-b border-[#A67C37]/50 pb-1"
-            >
-              Manage Content in Laravel CMS <ExternalLink className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
 
@@ -64,7 +56,7 @@ export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: strin
             </li>
             <li>
               <a
-                href={apiBaseUrl}
+                href="https://college.themestacker.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white transition text-[#E3C78A]"

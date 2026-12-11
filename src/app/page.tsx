@@ -131,14 +131,6 @@ export default async function HomePage() {
                     <div className="text-[#EFEAE0]/80 leading-relaxed">
                       Update prospectus copy directly in Laravel Admin &rarr; Website CMS.
                     </div>
-                    <a
-                      href={`${apiBaseUrl}/website-cms`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 font-semibold uppercase tracking-[0.14em] text-[11px] text-[#E3C78A] hover:text-white border-b border-[#E3C78A]/60 pb-0.5 transition"
-                    >
-                      Edit CMS
-                    </a>
                   </div>
                 </div>
               </div>

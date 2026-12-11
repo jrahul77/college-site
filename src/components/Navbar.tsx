@@ -74,7 +74,7 @@ export function Navbar({
             <span className="h-3 w-px bg-[#F8F5EE]/25" aria-hidden="true" />
 
             <a
-              href={apiBaseUrl}
+              href="https://college.themestacker.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#E3C78A] hover:text-white transition"
@@ -154,7 +154,7 @@ export function Navbar({
               {connected ? "ERP Live" : "ERP Preview"}
             </span>
             <a
-              href={apiBaseUrl}
+              href="https://college.themestacker.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-semibold text-[#6B1420]"
@@ -183,7 +183,7 @@ export function Navbar({
 
           <div className="pt-3 border-t border-[#D8D0C1] flex flex-col gap-2.5">
             <a
-              href={apiBaseUrl}
+              href="https://college.themestacker.com"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full text-center px-4 py-2.5 rounded-[2px] text-xs font-semibold uppercase tracking-[0.12em] border border-[#D8D0C1] bg-white text-[#1F1C18]"
